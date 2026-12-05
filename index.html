@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sana Ullah — Software Engineer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;600&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #050405;
+      --surface: rgba(8, 8, 10, 0.74);
+      --surface-strong: rgba(12, 12, 15, 0.86);
+      --border: rgba(255, 255, 255, 0.12);
+      --border-soft: rgba(255, 255, 255, 0.07);
+      --red: #d91f26;
+      --red-bright: #ef2b33;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --muted-dim: #71717a;
+      --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-script: "Caveat", cursive;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      scroll-behavior: smooth;
+      overscroll-behavior: none;
+    }
+
+    body {
+      background-color: var(--bg);
+      overflow-x: hidden;
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fixed full-screen scroll animation canvas */
+    #canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      z-index: 0;
+      background-color: var(--bg);
+      pointer-events: none;
+    }
+
+    /* Subtle readability vignette without hiding the animation */
+    .canvas-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(5, 4, 5, 0) 24%, rgba(5, 4, 5, 0.44) 78%, rgba(5, 4, 5, 0.68) 100%),
+        linear-gradient(to bottom, rgba(5, 4, 5, 0.3) 0%, rgba(5, 4, 5, 0.08) 30%, rgba(5, 4, 5, 0.28) 70%, rgba(5, 4, 5, 0.48) 100%);
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding-left: clamp(20px, 4vw, 56px);
+      padding-right: clamp(20px, 4vw, 56px);
+    }
+
+    .sparkle {
+      display: inline-block;
+      color: var(--red-bright);
+      font-size: 0.9em;
+      line-height: 1;
+      vertical-align: middle;
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 22px;
+      padding-bottom: 36px;
+      overflow: hidden;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 3;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--muted);
+    }
+
+    .topbar-left strong {
+      display: block;
+      color: var(--red-bright);
+      font-weight: 600;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .topbar-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .topbar-right:hover {
+      color: var(--red-bright);
+    }
+
+    /* Giant red PORTFOLIO title layered subtly around the animation */
+    .hero-bg-word {
+      position: absolute;
+      top: 46px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 1400px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: clamp(92px, 18.5vw, 240px);
+      line-height: 0.86;
+      letter-spacing: 0.015em;
+      color: rgba(217, 31, 38, 0.42);
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+      -webkit-mask-image: radial-gradient(ellipse 32% 62% at 50% 56%, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0.16) 44%, rgba(0, 0, 0, 0.92) 82%);
+      mask-image: radial-gradient(ellipse 32% 62% at 50% 56%, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0.16) 44%, rgba(0, 0, 0, 0.92) 82%);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: minmax(270px, 390px) 1fr minmax(210px, 265px);
+      align-items: end;
+      gap: 24px;
+      margin-top: auto;
+      padding-top: clamp(48px, 7vh, 96px);
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hero-script {
+      font-family: var(--font-script);
+      font-size: clamp(28px, 3vw, 38px);
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 6px;
+      transform: rotate(-2deg);
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(54px, 6vw, 82px);
+      line-height: 0.92;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 12px;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-role {
+      font-family: var(--font-display);
+      font-size: clamp(18px, 1.8vw, 24px);
+      line-height: 1.1;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--red-bright);
+      margin-bottom: 12px;
+    }
+
+    .hero-bio {
+      font-size: 12.8px;
+      line-height: 1.6;
+      color: #e4e4e7;
+      max-width: 380px;
+      margin-bottom: 18px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    .hero-worldwide {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .hero-center-spacer {
+      min-height: 300px;
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .hero-tagline {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #e4e4e7;
+      max-width: 260px;
+      margin-bottom: 8px;
+    }
+
+    .circle-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(10, 10, 12, 0.55);
+      backdrop-filter: blur(8px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--text);
+    }
+
+    .stats-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 2.8vw, 40px);
+      line-height: 1;
+      color: var(--red-bright);
+      min-width: 62px;
+    }
+
+    .stat-label {
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      line-height: 1.4;
+      text-transform: uppercase;
+      color: #d4d4d8;
+    }
+
+    /* ================= SHARED SECTION HEADERS ================= */
+    .section {
+      padding-top: 84px;
+      padding-bottom: 84px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 2.5vw, 34px);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .view-all-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .view-all-btn:hover {
+      color: var(--text);
+    }
+
+    .view-all-btn:hover .arrow {
+      transform: translateX(4px);
+      color: var(--red-bright);
+    }
+
+    .arrow {
+      display: inline-block;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    /* ================= SELECTED PROJECTS ================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 18px;
+      transition: transform 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+      text-align: left;
+      color: inherit;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(217, 31, 38, 0.58);
+      background: var(--surface-strong);
+    }
+
+    .project-card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .project-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .project-index {
+      font-family: var(--font-display);
+      font-size: 26px;
+      line-height: 1;
+      color: var(--red-bright);
+      flex-shrink: 0;
+    }
+
+    .project-tag {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .project-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .project-desc {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #d4d4d8;
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stack-pill {
+      padding: 4px 8px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #e4e4e7;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-soft);
+      border-radius: 3px;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .project-github {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      word-break: normal;
+      transition: color 0.2s ease;
+    }
+
+    .project-github:hover {
+      color: var(--red-bright);
+    }
+
+    .project-detail-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .project-detail-btn:hover {
+      border-color: var(--red-bright);
+      color: var(--red-bright);
+    }
+
+    /* ================= EDUCATION & SKILLS / ABOUT ================= */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .glass-panel {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.1vw, 28px);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .sub-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--red-bright);
+      margin-bottom: 10px;
+    }
+
+    .edu-item {
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .edu-item:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .edu-degree {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .edu-year {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--red-bright);
+      white-space: nowrap;
+    }
+
+    .edu-school {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .edu-honor {
+      margin-top: 6px;
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fde68a;
+      background: rgba(217, 31, 38, 0.16);
+      border: 1px solid rgba(239, 43, 51, 0.35);
+      padding: 3px 9px;
+      border-radius: 3px;
+    }
+
+    .skills-group {
+      margin-bottom: 16px;
+    }
+
+    .skills-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .skill-pill {
+      padding: 6px 10px;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #e4e4e7;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .skill-pill:hover {
+      border-color: var(--red-bright);
+      background: rgba(217, 31, 38, 0.16);
+      color: #ffffff;
+    }
+
+    /* Quote / Career Goal Panel */
+    .quote-panel {
+      background: linear-gradient(155deg, rgba(162, 20, 26, 0.76) 0%, rgba(56, 6, 10, 0.84) 100%);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(239, 43, 51, 0.35);
+      border-radius: 6px;
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .quote-mark {
+      font-family: Georgia, serif;
+      font-size: 52px;
+      line-height: 0.7;
+      color: var(--red-bright);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .quote-text {
+      font-size: 14.5px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: #f4f4f5;
+      margin-bottom: 20px;
+    }
+
+    .quote-signature {
+      font-family: var(--font-script);
+      font-size: 36px;
+      color: #ffffff;
+      line-height: 1;
+      transform: rotate(-3deg);
+      display: inline-block;
+    }
+
+    .quote-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 16px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      line-height: 1.6;
+      text-transform: uppercase;
+      color: #f4f4f5;
+    }
+
+    .quote-footer .sparkle {
+      display: block;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    /* ================= EXPERIENCE TIMELINE ================= */
+    .experience-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .process-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .process-item {
+      display: grid;
+      grid-template-columns: 26px 36px 1fr;
+      align-items: start;
+      gap: 14px;
+      position: relative;
+    }
+
+    .process-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 57px;
+      top: 38px;
+      bottom: -20px;
+      width: 1px;
+      background: linear-gradient(to bottom, rgba(217, 31, 38, 0.58), rgba(255, 255, 255, 0.08));
+    }
+
+    .process-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--red-bright);
+      padding-top: 9px;
+    }
+
+    .process-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(15, 15, 18, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      position: relative;
+      z-index: 1;
+    }
+
+    .exp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-bottom: 6px;
+    }
+
+    .exp-role {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .exp-org {
+      color: var(--muted);
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0.01em;
+    }
+
+    .exp-date {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--red-bright);
+      white-space: nowrap;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .exp-bullets li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #d4d4d8;
+    }
+
+    .exp-bullets li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      color: var(--red-bright);
+      font-size: 11px;
+      top: 0;
+    }
+
+    /* ================= CERTIFICATIONS, LANGUAGES & INTERESTS ================= */
+    .credentials-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .cert-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cert-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 12.8px;
+      line-height: 1.55;
+      color: #e4e4e7;
+    }
+
+    .cert-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .cert-dot {
+      color: var(--red-bright);
+      font-size: 12px;
+      line-height: 1.5;
+      flex-shrink: 0;
+    }
+
+    .cert-title {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .additional-box {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .lang-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 13px;
+    }
+
+    .lang-row:last-of-type {
+      border-bottom: none;
+      margin-bottom: 18px;
+    }
+
+    .lang-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .lang-level {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red-bright);
+    }
+
+    /* ================= LET'S WORK TOGETHER / CONTACT ================= */
+    .contact-section {
+      padding-top: 92px;
+      padding-bottom: 104px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr minmax(320px, 440px);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .contact-heading {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 5vw, 64px);
+      line-height: 0.96;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 18px;
+      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.65);
+    }
+
+    .contact-desc {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #d4d4d8;
+      max-width: 420px;
+      margin-bottom: 28px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+    }
+
+    .freelance-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--red-bright);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .freelance-cta:hover {
+      transform: translateX(4px);
+    }
+
+    .contact-list {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      color: var(--text);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+      transition: color 0.2s ease;
+    }
+
+    .contact-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    a.contact-item:hover {
+      color: var(--red-bright);
+    }
+
+    .contact-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(217, 31, 38, 0.1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--red-bright);
+      flex-shrink: 0;
+    }
+
+    .contact-label {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .contact-value {
+      font-size: 13.5px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      word-break: break-word;
+    }
+
+    /* ================= PROJECT MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: rgba(5, 4, 5, 0.78);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 640px;
+      background: rgba(14, 14, 17, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 28px;
+      color: var(--text);
+      transform: translateY(12px);
+      transition: transform 0.24s ease;
+    }
+
+    .modal-backdrop.open .modal-dialog {
+      transform: translateY(0);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .modal-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--red-bright);
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 30px;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      border-color: var(--red-bright);
+      color: var(--red-bright);
+    }
+
+    .modal-desc {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #d4d4d8;
+      margin-bottom: 20px;
+    }
+
+    .modal-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 16px;
+    }
+
+    .modal-spec-label {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .modal-spec-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .modal-spec-val a {
+      color: var(--red-bright);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+
+    .modal-spec-val a:hover {
+      text-decoration: underline;
+    }
+
+    /* Reveal animation for sections */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1080px) {
+      .hero-grid {
+        grid-template-columns: 1fr 1fr;
+        padding-top: 160px;
+      }
+
+      .hero-center-spacer {
+        display: none;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .details-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .quote-panel {
+        grid-column: span 2;
+      }
+
+      .experience-grid,
+      .credentials-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        min-height: 100vh;
+      }
+
+      .topbar {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .topbar-nav {
+        justify-content: flex-start;
+      }
+
+      .hero-bg-word {
+        top: 84px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        padding-top: 190px;
+      }
+
+      .projects-grid,
+      .details-grid,
+      .contact-grid,
+      .modal-specs {
+        grid-template-columns: 1fr;
+      }
+
+      .quote-panel {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <div class="canvas-scrim" aria-hidden="true"></div>
+
+  <main>
+    <!-- SECTION 1: HERO -->
+    <section class="hero container" id="top">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div>
+            <strong>SOFTWARE ENGINEER</strong>
+            ISLAMABAD, PAKISTAN
+          </div>
+          <span class="sparkle" aria-hidden="true">✦</span>
+        </div>
+
+        <nav class="topbar-nav" aria-label="Primary navigation">
+          <a href="#projects" class="topbar-right">PROJECTS</a>
+          <a href="#about" class="topbar-right">EDUCATION &amp; SKILLS</a>
+          <a href="#experience" class="topbar-right">EXPERIENCE</a>
+          <a href="#credentials" class="topbar-right">ACHIEVEMENTS</a>
+          <a href="#contact" class="topbar-right">
+            <span>CONTACT</span>
+            <span class="sparkle" aria-hidden="true">✦</span>
+          </a>
+        </nav>
+      </header>
+
+      <div class="hero-bg-word" aria-hidden="true">PORTFOLIO</div>
+
+      <div class="hero-grid">
+        <div class="hero-left">
+          <span class="hero-script">Hello, I'm</span>
+          <h1 class="hero-name">SANA<br />ULLAH</h1>
+          <div class="hero-role">SOFTWARE ENGINEER</div>
+          <p class="hero-bio">
+            6th-semester Software Engineering student focused on full-stack development, with
+            hands-on exposure to cybersecurity and applied machine learning. Completed four
+            internships and independently built a full-stack academic project spanning seven
+            modules. Pursuing an MS in Cybersecurity followed by a PhD in AI/ML, with five years
+            of prior professional discipline from regulated pharmaceutical practice.
+          </p>
+          <div class="hero-worldwide">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ef2b33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>ISLAMABAD, PAKISTAN</span>
+          </div>
+        </div>
+
+        <div class="hero-center-spacer" aria-hidden="true"></div>
+
+        <div class="hero-right">
+          <div class="hero-tagline">
+            <span class="circle-badge" aria-hidden="true">
+              <span class="sparkle">✦</span>
+            </span>
+            <span>Full-stack development, cybersecurity, and applied machine learning.</span>
+          </div>
+
+          <div class="stats-list">
+            <div class="stat-item">
+              <span class="stat-num">4</span>
+              <span class="stat-label">INTERNSHIPS<br />COMPLETED</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">7</span>
+              <span class="stat-label">SELECTED<br />PROJECTS</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">5 YRS</span>
+              <span class="stat-label">PHARMACEUTICAL<br />PRACTICE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SELECTED PROJECTS -->
+    <section class="section container reveal" id="projects">
+      <div class="section-header">
+        <h2 class="section-title">SELECTED PROJECTS</h2>
+        <a href="https://github.com/sanaullahcode" target="_blank" rel="noopener noreferrer" class="view-all-btn">
+          <span>GITHUB.COM/SANAULLAHCODE</span>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 01 -->
+        <article class="project-card">
+          <div class="project-card-top">
+            <div class="project-card-head">
+              <span class="project-index">01</span>
+              <span class="project-tag">INDEPENDENT CAPSTONE PROJECT</span>
+            </div>
+            <h3 class="project-title">Inovine Procurement System — Independent Capstone Project</h3>
+            <p class="project-desc">
+              Independently designed and built a full-stack procurement platform spanning 7 modules,
+              applying RUP methodology across 24+ documented Git commits.
+            </p>
+            <div class="project-stack">
+              <span class="stack-pill">React.js</span>
+              <span class="stack-pill">Node.js</span>
+              <span class="stack-pill">MySQL</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/sanaullahcode/inovine-procurement" target="_blank" rel="noopener noreferrer" class="project-github">
+              <span>github.com/sanaullahcode/inovine-procurement</span>
+            </a>
+            <button type="button" class="project-detail-btn" data-project="0">DETAILS</button>
+          </div>
+        </article>
+
+        <!-- Project 02 -->
+        <article class="project-card">
+          <div class="project-card-top">
+            <div class="project-card-head">
+              <span class="project-index">02</span>
+              <span class="project-tag">FULL-STACK WEB</span>
+            </div>
+            <h3 class="project-title">Islamabad Universities Hub</h3>
+            <p class="project-desc">
+              Built a full-stack educational portal covering 10 HEC-recognized Islamabad
+              universities, featuring detailed comparison pages and an integrated AI chatbot.
+            </p>
+            <div class="project-stack">
+              <span class="stack-pill">React</span>
+              <span class="stack-pill">Node.js</span>
+              <span class="stack-pill">MongoDB</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/sanaullahcode/islamabad-uni-hub" target="_blank" rel="noopener noreferrer" class="project-github">
+              <span>github.com/sanaullahcode/islamabad-uni-hub</span>
+            </a>
+            <button type="button" class="project-detail-btn" data-project="1">DETAILS</button>
+          </div>
+        </article>
+
+        <!-- Project 03 -->
+        <article class="project-card">
+          <div class="project-card-top">
+            <div class="project-card-head">
+              <span class="project-index">03</span>
+              <span class="project-tag">MULTI-AGENT AI</span>
+            </div>
+            <h3 class="project-title">AI Smart Software Engineering &amp; Cybersecurity Assistant</h3>
+            <p class="project-desc">
+              Architected a 6-agent multi-agent system delivering software engineering and
+              cybersecurity assistance on a fully local, cost-free LLM stack.
+            </p>
+            <div class="project-stack">
+              <span class="stack-pill">CrewAI</span>
+              <span class="stack-pill">Python</span>
+              <span class="stack-pill">Streamlit</span>
+              <span class="stack-pill">Ollama Llama 3.2</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/sanaullahcode/sana_crew_ai" target="_blank" rel="noopener noreferrer" class="project-github">
+              <span>github.com/sanaullahcode/sana_crew_ai</span>
+            </a>
+            <button type="button" class="project-detail-btn" data-project="2">DETAILS</button>
+          </div>
+        </article>
+
+        <!-- Project 04 -->
+        <article class="project-card">
+          <div class="project-card-top">
+            <div class="project-card-head">
+              <span class="project-index">04</span>
+              <span class="project-tag">APPLIED ML</span>
+            </div>
+            <h3 class="project-title">AI Stock Market Prediction System</h3>
+            <p class="project-desc">
+              Led development of a forecasting system combining Linear Regression and Random Forest
+              models for 30-day stock price prediction, backed by a live dashboard and AI chatbot.
+            </p>
+            <div class="project-stack">
+              <span class="stack-pill">Python</span>
+              <span class="stack-pill">Flask</span>
+              <span class="stack-pill">Scikit-learn</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/sanaullahcode/stock-ai-project" target="_blank" rel="noopener noreferrer" class="project-github">
+              <span>github.com/sanaullahcode/stock-ai-project</span>
+            </a>
+            <button type="button" class="project-detail-btn" data-project="3">DETAILS</button>
+          </div>
+        </article>
+
+        <!-- Project 05 -->
+        <article class="project-card">
+          <div class="project-card-top">
+            <div class="project-card-head">
+              <span class="project-index">05</span>
+              <span class="project-tag">AI PIPELINE</span>
+            </div>
+            <h3 class="project-title">Hiring Agent — Resume-to-Score AI Pipeline</h3>
+            <p class="project-desc">
+              Built an end-to-end pipeline that extracts structured data from PDF resumes, enriches
+              candidate profiles with GitHub activity signals, and outputs an explainable evaluation
+              score.
+            </p>
+            <div class="project-stack">
+              <span class="stack-pill">Python</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/sanaullahcode/hiring-agent-by-Sana-Ullah" target="_blank" rel="noopener noreferrer" class="project-github">
+              <span>github.com/sanaullahcode/hiring-agent-by-Sana-Ullah</span>
+            </a>
+            <button type="button" class="project-detail-btn" data-project="4">DETAILS</button>
+          </div>
+        </article>
+
+        <!-- Project 06 -->
+        <article class="project-card">
+          <div class="project-card-top">
+            <div class="project-card-head">
+              <span class="project-index">06</span>
+              <span class="project-tag">CYBERSECURITY</span>
+            </div>
+            <h3 class="project-title">Cybersecurity Projects — Self-Directed Learning Curriculum</h3>
+            <p class="project-desc">
+              Structured a self-directed 70+ project cybersecurity curriculum across 4 skill tiers,
+              completing 34 projects to date spanning cryptography, network security, and defensive
+              tooling.
+            </p>
+            <div class="project-stack">
+              <span class="stack-pill">Python</span>
+              <span class="stack-pill">Go</span>
+              <span class="stack-pill">C++</span>
+              <span class="stack-pill">Bash</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/sanaullahcode/Cybersecurity-Projects" target="_blank" rel="noopener noreferrer" class="project-github">
+              <span>github.com/sanaullahcode/Cybersecurity-Projects</span>
+            </a>
+            <button type="button" class="project-detail-btn" data-project="5">DETAILS</button>
+          </div>
+        </article>
+
+        <!-- Project 07 -->
+        <article class="project-card">
+          <div class="project-card-top">
+            <div class="project-card-head">
+              <span class="project-index">07</span>
+              <span class="project-tag">OOP &amp; SECURITY</span>
+            </div>
+            <h3 class="project-title">Student Learning Management System (LMS)</h3>
+            <p class="project-desc">
+              Led development of a 9-class OOP Python CLI application as Lead Developer,
+              implementing SHA-256 password hashing, role-based access control, and full CRUD
+              operations. Wrote 60 PyTest unit tests achieving comprehensive coverage, maintained
+              across 17 documented GitHub commits.
+            </p>
+            <div class="project-stack">
+              <span class="stack-pill">Python</span>
+              <span class="stack-pill">OOP</span>
+              <span class="stack-pill">PyTest</span>
+              <span class="stack-pill">SHA-256</span>
+              <span class="stack-pill">GitHub</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/sanaullahcode/student-lms" target="_blank" rel="noopener noreferrer" class="project-github">
+              <span>github.com/sanaullahcode/student-lms</span>
+            </a>
+            <button type="button" class="project-detail-btn" data-project="6">DETAILS</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: EDUCATION & TECHNICAL SKILLS + CAREER TRACK -->
+    <section class="section container reveal" id="about">
+      <div class="details-grid">
+        <!-- Education -->
+        <div class="glass-panel">
+          <h2 class="panel-title">EDUCATION</h2>
+
+          <div class="edu-item">
+            <div class="edu-row">
+              <span class="edu-degree">BS Software Engineering (6th Semester)</span>
+              <span class="edu-year">2024 – Present</span>
+            </div>
+            <div class="edu-school">Federal Urdu University of Arts, Science &amp; Technology (FUUAST)</div>
+          </div>
+
+          <div class="edu-item">
+            <div class="edu-row">
+              <span class="edu-degree">FSC Pre-Engineering</span>
+              <span class="edu-year">2021 – 2023</span>
+            </div>
+            <div class="edu-school">Inter College Duki</div>
+          </div>
+
+          <div class="edu-item">
+            <div class="edu-row">
+              <span class="edu-degree">Matriculation</span>
+              <span class="edu-year">2019 – 2021</span>
+            </div>
+            <div class="edu-school">Quaid Residential Model School Duki</div>
+            <span class="edu-honor">Graduated 1st Position — Academic Gold Rank</span>
+          </div>
+        </div>
+
+        <!-- Technical Skills Grouped by Category -->
+        <div class="glass-panel">
+          <h2 class="panel-title">TECHNICAL SKILLS</h2>
+
+          <div class="skills-group">
+            <div class="sub-label">LANGUAGES</div>
+            <div class="skills-wrap">
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">C++</span>
+              <span class="skill-pill">SQL</span>
+              <span class="skill-pill">JavaScript</span>
+            </div>
+          </div>
+
+          <div class="skills-group">
+            <div class="sub-label">DEVELOPMENT &amp; AI</div>
+            <div class="skills-wrap">
+              <span class="skill-pill">React.js</span>
+              <span class="skill-pill">Node.js</span>
+              <span class="skill-pill">MongoDB</span>
+              <span class="skill-pill">MySQL</span>
+              <span class="skill-pill">SQLite</span>
+              <span class="skill-pill">FastAPI</span>
+              <span class="skill-pill">Scikit-learn</span>
+              <span class="skill-pill">Pandas</span>
+              <span class="skill-pill">CrewAI</span>
+              <span class="skill-pill">Git/GitHub</span>
+              <span class="skill-pill">PyTest</span>
+            </div>
+          </div>
+
+          <div class="skills-group">
+            <div class="sub-label">SECURITY</div>
+            <div class="skills-wrap">
+              <span class="skill-pill">Kali Linux</span>
+              <span class="skill-pill">Wireshark</span>
+              <span class="skill-pill">Network Sniffing</span>
+              <span class="skill-pill">Socket Programming</span>
+              <span class="skill-pill">Threat Analysis</span>
+              <span class="skill-pill">Security Operations</span>
+            </div>
+          </div>
+
+          <div class="skills-group">
+            <div class="sub-label">ENGINEERING PRACTICES</div>
+            <div class="skills-wrap">
+              <span class="skill-pill">OOP</span>
+              <span class="skill-pill">UML</span>
+              <span class="skill-pill">Design Patterns</span>
+              <span class="skill-pill">OOAD</span>
+              <span class="skill-pill">SOLID Principles</span>
+              <span class="skill-pill">SHA-256</span>
+              <span class="skill-pill">Role-Based Access Control</span>
+            </div>
+          </div>
+
+          <div class="skills-group">
+            <div class="sub-label">CLOUD &amp; DEVOPS</div>
+            <div class="skills-wrap">
+              <span class="skill-pill">Cloud Computing Fundamentals</span>
+              <span class="skill-pill">Docker</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary & Goal Highlight -->
+        <aside class="quote-panel">
+          <div>
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <p class="quote-text">
+              6th-semester Software Engineering student focused on full-stack development, with
+              hands-on exposure to cybersecurity and applied machine learning. Pursuing an MS in
+              Cybersecurity followed by a PhD in AI/ML, with five years of prior professional
+              discipline from regulated pharmaceutical practice.
+            </p>
+            <span class="quote-signature">Sana Ullah</span>
+          </div>
+
+          <div class="quote-footer">
+            MS IN CYBERSECURITY → PHD IN AI/ML
+            <span class="sparkle" aria-hidden="true">✦</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERNSHIP & PRIOR PROFESSIONAL EXPERIENCE -->
+    <section class="section container reveal" id="experience">
+      <div class="section-header">
+        <h2 class="section-title">EXPERIENCE</h2>
+        <span class="view-all-btn" style="cursor: default;">
+          <span>4 INTERNSHIPS · 5 YEARS PHARMACEUTICAL PRACTICE</span>
+        </span>
+      </div>
+
+      <div class="experience-grid">
+        <!-- Internship Experience -->
+        <div class="glass-panel">
+          <h3 class="panel-title">INTERNSHIP EXPERIENCE</h3>
+
+          <div class="process-list">
+            <div class="process-item">
+              <span class="process-num">01</span>
+              <span class="process-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"></path>
+                  <path d="M9 18h6"></path>
+                  <path d="M10 22h4"></path>
+                </svg>
+              </span>
+              <div>
+                <div class="exp-head">
+                  <span class="exp-role">AI Intern <span class="exp-org">— Decodelabs</span></span>
+                  <span class="exp-date">May 2026 – June 2026</span>
+                </div>
+                <ul class="exp-bullets">
+                  <li>Completed a virtual internship in Prompt Engineering, designing and refining prompts for real-world AI use cases and collaborative tasks.</li>
+                  <li>Delivered AI-powered tools from concept through working prototype, translating research ideas into applied solutions.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="process-item">
+              <span class="process-num">02</span>
+              <span class="process-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </span>
+              <div>
+                <div class="exp-head">
+                  <span class="exp-role">Cybersecurity Intern <span class="exp-org">— CodeAlpha</span></span>
+                  <span class="exp-date">January 2026 – April 2026</span>
+                </div>
+                <ul class="exp-bullets">
+                  <li>Engineered a Python-based network sniffer using socket programming to capture and parse live TCP/UDP traffic, extracting IP headers, ports, and protocol data for real-time security analysis.</li>
+                  <li>Authored phishing-awareness training material addressing common social engineering tactics, reducing end-user risk exposure.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="process-item">
+              <span class="process-num">03</span>
+              <span class="process-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+              </span>
+              <div>
+                <div class="exp-head">
+                  <span class="exp-role">UI/UX Intern <span class="exp-org">— Hex Softwares</span></span>
+                  <span class="exp-date">August 2025 – October 2025</span>
+                </div>
+                <ul class="exp-bullets">
+                  <li>Designed and evaluated user interfaces in Figma across multiple web application modules, strengthening usability consistency.</li>
+                  <li>Built low- and high-fidelity prototypes, converting requirements into testable interactive mockups for stakeholder review.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="process-item">
+              <span class="process-num">04</span>
+              <span class="process-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+              </span>
+              <div>
+                <div class="exp-head">
+                  <span class="exp-role">Machine Learning Intern <span class="exp-org">— DeveloperHub</span></span>
+                  <span class="exp-date">March 2025 – May 2025</span>
+                </div>
+                <ul class="exp-bullets">
+                  <li>Built and validated a forecasting model for price and sales prediction tasks, applying regression and classification techniques.</li>
+                  <li>Ran data preprocessing and feature engineering pipelines to improve model accuracy and reliability.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prior Professional Experience -->
+        <div class="glass-panel">
+          <h3 class="panel-title">PRIOR PROFESSIONAL EXPERIENCE</h3>
+
+          <div class="process-list">
+            <div class="process-item">
+              <span class="process-num">05</span>
+              <span class="process-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                  <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+                </svg>
+              </span>
+              <div>
+                <div class="exp-head">
+                  <span class="exp-role">Pharmaceutical Expert (Self-Employed) <span class="exp-org">— Independent Practice</span></span>
+                  <span class="exp-date">5 Years</span>
+                </div>
+                <ul class="exp-bullets">
+                  <li>Managed 50+ daily prescriptions with full regulatory compliance and trained 3 junior staff in healthcare SOPs.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CERTIFICATIONS & ACHIEVEMENTS + LANGUAGES & INTERESTS -->
+    <section class="section container reveal" id="credentials">
+      <div class="credentials-grid">
+        <!-- Certifications & Achievements -->
+        <div class="glass-panel">
+          <h2 class="panel-title">CERTIFICATIONS &amp; ACHIEVEMENTS</h2>
+
+          <div class="cert-list">
+            <div class="cert-item">
+              <span class="cert-dot" aria-hidden="true">✦</span>
+              <div><span class="cert-title">ICIP</span> — Cyber Security Certification</div>
+            </div>
+            <div class="cert-item">
+              <span class="cert-dot" aria-hidden="true">✦</span>
+              <div><span class="cert-title">COMPPEC 2026, NUST CEME</span> — Participant, 23rd All Pakistan Computer Project Exhibition, with AI Cybersecurity Threat Detection Assistant project</div>
+            </div>
+            <div class="cert-item">
+              <span class="cert-dot" aria-hidden="true">✦</span>
+              <div><span class="cert-title">HP LIFE (HP Foundation)</span> — Introduction to Cybersecurity Awareness</div>
+            </div>
+            <div class="cert-item">
+              <span class="cert-dot" aria-hidden="true">✦</span>
+              <div><span class="cert-title">Simplilearn SkillUp</span> — Introduction to Cloud Computing</div>
+            </div>
+            <div class="cert-item">
+              <span class="cert-dot" aria-hidden="true">✦</span>
+              <div><span class="cert-title">DecodeLabs</span> — Virtual Internship Completion, Prompt Engineering (May–June 2026)</div>
+            </div>
+            <div class="cert-item">
+              <span class="cert-dot" aria-hidden="true">✦</span>
+              <div><span class="cert-title">Google for Developers</span> — AI Seekho 2026, Google Antigravity National Hackathon (Participant)</div>
+            </div>
+            <div class="cert-item">
+              <span class="cert-dot" aria-hidden="true">✦</span>
+              <div><span class="cert-title">Free Academy.ai</span> — Prompt Engineering (Claude)</div>
+            </div>
+          </div>
+
+          <div class="additional-box">
+            <div class="sub-label">ADDITIONAL</div>
+            <div class="skills-wrap">
+              <span class="skill-pill">Micro CrewAI Multi Agent (Free Academy.ai)</span>
+              <span class="skill-pill">OSM Mapping Session (FUUAST SE &amp; AI Dept)</span>
+              <span class="skill-pill">Canva Crash Course (GRIN)</span>
+              <span class="skill-pill">ChatGPT 101 (Simplilearn)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Languages & Interests -->
+        <div class="glass-panel">
+          <h2 class="panel-title">LANGUAGES &amp; INTERESTS</h2>
+
+          <div class="sub-label">LANGUAGES</div>
+          <div class="lang-row">
+            <span class="lang-name">Urdu</span>
+            <span class="lang-level">Native</span>
+          </div>
+          <div class="lang-row">
+            <span class="lang-name">English</span>
+            <span class="lang-level">Fluent</span>
+          </div>
+          <div class="lang-row">
+            <span class="lang-name">Pashto</span>
+            <span class="lang-level">Native</span>
+          </div>
+
+          <div class="sub-label">INTERESTS</div>
+          <div class="skills-wrap">
+            <span class="skill-pill">Cricket</span>
+            <span class="skill-pill">Football</span>
+            <span class="skill-pill">Badminton</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: CONTACT -->
+    <section class="contact-section container reveal" id="contact">
+      <div class="contact-grid">
+        <div>
+          <h2 class="contact-heading">
+            LET'S WORK<br />
+            TOGETHER <span class="sparkle" aria-hidden="true">✦</span>
+          </h2>
+          <p class="contact-desc">
+            6th-semester Software Engineering student focused on full-stack development,
+            cybersecurity, and applied machine learning — based in Islamabad, Pakistan.
+          </p>
+          <a href="mailto:sanaullahkakar901@gmail.com" class="freelance-cta">
+            <span class="circle-badge" aria-hidden="true">→</span>
+            <span>SANAULLAHKAKAR901@GMAIL.COM</span>
+          </a>
+        </div>
+
+        <div class="contact-list">
+          <a href="mailto:sanaullahkakar901@gmail.com" class="contact-item">
+            <span class="contact-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="M22 7l-10 6L2 7"></path>
+              </svg>
+            </span>
+            <div>
+              <span class="contact-label">Email</span>
+              <span class="contact-value">sanaullahkakar901@gmail.com</span>
+            </div>
+          </a>
+
+          <a href="tel:+923465259049" class="contact-item">
+            <span class="contact-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </span>
+            <div>
+              <span class="contact-label">Phone</span>
+              <span class="contact-value">+92 346 5259049</span>
+            </div>
+          </a>
+
+          <a href="https://github.com/sanaullahcode" target="_blank" rel="noopener noreferrer" class="contact-item">
+            <span class="contact-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+            </span>
+            <div>
+              <span class="contact-label">GitHub</span>
+              <span class="contact-value">github.com/sanaullahcode</span>
+            </div>
+          </a>
+
+          <div class="contact-item">
+            <span class="contact-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </span>
+            <div>
+              <span class="contact-label">LinkedIn</span>
+              <span class="contact-value">LinkedIn</span>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </span>
+            <div>
+              <span class="contact-label">Location</span>
+              <span class="contact-value">Islamabad, Pakistan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Interactive Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-top">
+        <div>
+          <div class="modal-tag" id="modalTag">PROJECT</div>
+          <h3 class="modal-title" id="modalTitle">PROJECT TITLE</h3>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close project details">×</button>
+      </div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-specs">
+        <div>
+          <div class="modal-spec-label">TECH STACK</div>
+          <div class="modal-spec-val" id="modalStack"></div>
+        </div>
+        <div>
+          <div class="modal-spec-label">REPOSITORY</div>
+          <div class="modal-spec-val" id="modalRepo"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const FRAME_COUNT = 238;
+      const FRAME_PREFIX = "ezgif-frame-";
+      const FRAME_EXT = ".jpg";
+      const SMOOTHING_SPEED = 10;
+
+      const canvas = document.getElementById("canvas");
+      const ctx = canvas.getContext("2d", { alpha: false });
+
+      const frames = new Array(FRAME_COUNT).fill(null);
+      let canvasWidth = 0;
+      let canvasHeight = 0;
+      let targetProgress = 0;
+      let currentProgress = 0;
+      let lastRenderedFrame = -1;
+      let lastTime = performance.now();
+      let dirty = true;
+
+      function frameUrl(index) {
+        const num = String(index + 1).padStart(3, "0");
+        return FRAME_PREFIX + num + FRAME_EXT;
+      }
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.floor(window.innerWidth * dpr);
+        const h = Math.floor(window.innerHeight * dpr);
+        if (w !== canvasWidth || h !== canvasHeight) {
+          canvasWidth = w;
+          canvasHeight = h;
+          canvas.width = w;
+          canvas.height = h;
+          dirty = true;
+        }
+      }
+
+      function getScrollProgress() {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (maxScroll <= 0) return 0;
+        return Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      }
+
+      function findNearestLoaded(index) {
+        if (frames[index]) return frames[index];
+        for (let offset = 1; offset < FRAME_COUNT; offset++) {
+          if (index - offset >= 0 && frames[index - offset]) return frames[index - offset];
+          if (index + offset < FRAME_COUNT && frames[index + offset]) return frames[index + offset];
+        }
+        return null;
+      }
+
+      function drawCover(source, alpha) {
+        if (!source) return;
+        const srcW = source.width || source.naturalWidth;
+        const srcH = source.height || source.naturalHeight;
+        if (!srcW || !srcH) return;
+
+        const scale = Math.max(canvasWidth / srcW, canvasHeight / srcH);
+        const drawW = srcW * scale;
+        const drawH = srcH * scale;
+        const offsetX = (canvasWidth - drawW) * 0.5;
+        const offsetY = (canvasHeight - drawH) * 0.25;
+
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(source, offsetX, offsetY, drawW, drawH);
+      }
+
+      function render(floatIndex) {
+        const idxA = Math.min(FRAME_COUNT - 1, Math.max(0, Math.floor(floatIndex)));
+        const idxB = Math.min(FRAME_COUNT - 1, idxA + 1);
+        const frac = floatIndex - idxA;
+
+        const frameA = findNearestLoaded(idxA);
+        const frameB = findNearestLoaded(idxB);
+        if (!frameA) return;
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = "#050405";
+        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+        drawCover(frameA, 1);
+        if (frac > 0.001 && frameB && frameB !== frameA) {
+          drawCover(frameB, frac);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function tick(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+        lastTime = now;
+
+        const diff = targetProgress - currentProgress;
+        if (Math.abs(diff) > 1e-5) {
+          const factor = 1 - Math.exp(-SMOOTHING_SPEED * dt);
+          currentProgress += diff * factor;
+          dirty = true;
+        } else if (currentProgress !== targetProgress) {
+          currentProgress = targetProgress;
+          dirty = true;
+        }
+
+        const floatIndex = currentProgress * (FRAME_COUNT - 1);
+        if (dirty || Math.abs(floatIndex - lastRenderedFrame) > 1e-4) {
+          render(floatIndex);
+          lastRenderedFrame = floatIndex;
+          dirty = false;
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      function loadFrame(index) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.decoding = "async";
+          img.onload = async () => {
+            try {
+              if (typeof createImageBitmap === "function") {
+                frames[index] = await createImageBitmap(img);
+              } else {
+                frames[index] = img;
+              }
+            } catch {
+              frames[index] = img;
+            }
+            if (index === 0 || Math.abs(index - currentProgress * (FRAME_COUNT - 1)) < 2) {
+              dirty = true;
+            }
+            resolve();
+          };
+          img.onerror = () => resolve();
+          img.src = frameUrl(index);
+        });
+      }
+
+      async function preloadAll() {
+        await loadFrame(0);
+        const CONCURRENCY = 8;
+        let nextIndex = 1;
+
+        async function worker() {
+          while (nextIndex < FRAME_COUNT) {
+            const idx = nextIndex++;
+            await loadFrame(idx);
+          }
+        }
+
+        const workers = [];
+        for (let i = 0; i < CONCURRENCY; i++) {
+          workers.push(worker());
+        }
+        await Promise.all(workers);
+      }
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          targetProgress = getScrollProgress();
+        },
+        { passive: true }
+      );
+
+      window.addEventListener("resize", resize, { passive: true });
+
+      resize();
+      targetProgress = getScrollProgress();
+      currentProgress = targetProgress;
+      preloadAll();
+      requestAnimationFrame(tick);
+
+      // Section reveal observer
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+              }
+            }
+          },
+          { threshold: 0.08 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("visible"));
+      }
+
+      // Interactive project modal
+      const projects = [
+        {
+          tag: "01 · INDEPENDENT CAPSTONE PROJECT",
+          title: "Inovine Procurement System — Independent Capstone Project",
+          desc: "Independently designed and built a full-stack procurement platform spanning 7 modules, applying RUP methodology across 24+ documented Git commits.",
+          stack: "React.js · Node.js · MySQL",
+          repo: "github.com/sanaullahcode/inovine-procurement"
+        },
+        {
+          tag: "02 · FULL-STACK WEB",
+          title: "Islamabad Universities Hub",
+          desc: "Built a full-stack educational portal covering 10 HEC-recognized Islamabad universities, featuring detailed comparison pages and an integrated AI chatbot.",
+          stack: "React · Node.js · MongoDB",
+          repo: "github.com/sanaullahcode/islamabad-uni-hub"
+        },
+        {
+          tag: "03 · MULTI-AGENT AI",
+          title: "AI Smart Software Engineering & Cybersecurity Assistant",
+          desc: "Architected a 6-agent multi-agent system delivering software engineering and cybersecurity assistance on a fully local, cost-free LLM stack.",
+          stack: "CrewAI · Python · Streamlit · Ollama Llama 3.2",
+          repo: "github.com/sanaullahcode/sana_crew_ai"
+        },
+        {
+          tag: "04 · APPLIED ML",
+          title: "AI Stock Market Prediction System",
+          desc: "Led development of a forecasting system combining Linear Regression and Random Forest models for 30-day stock price prediction, backed by a live dashboard and AI chatbot.",
+          stack: "Python · Flask · Scikit-learn",
+          repo: "github.com/sanaullahcode/stock-ai-project"
+        },
+        {
+          tag: "05 · AI PIPELINE",
+          title: "Hiring Agent — Resume-to-Score AI Pipeline",
+          desc: "Built an end-to-end pipeline that extracts structured data from PDF resumes, enriches candidate profiles with GitHub activity signals, and outputs an explainable evaluation score.",
+          stack: "Python",
+          repo: "github.com/sanaullahcode/hiring-agent-by-Sana-Ullah"
+        },
+        {
+          tag: "06 · CYBERSECURITY",
+          title: "Cybersecurity Projects — Self-Directed Learning Curriculum",
+          desc: "Structured a self-directed 70+ project cybersecurity curriculum across 4 skill tiers, completing 34 projects to date spanning cryptography, network security, and defensive tooling.",
+          stack: "Python · Go · C++ · Bash",
+          repo: "github.com/sanaullahcode/Cybersecurity-Projects"
+        },
+        {
+          tag: "07 · OOP & SECURITY",
+          title: "Student Learning Management System (LMS)",
+          desc: "Led development of a 9-class OOP Python CLI application as Lead Developer, implementing SHA-256 password hashing, role-based access control, and full CRUD operations. Wrote 60 PyTest unit tests achieving comprehensive coverage, maintained across 17 documented GitHub commits.",
+          stack: "Python · OOP · PyTest · SHA-256 · GitHub",
+          repo: "github.com/sanaullahcode/student-lms"
+        }
+      ];
+
+      const modal = document.getElementById("projectModal");
+      const modalTag = document.getElementById("modalTag");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalDesc = document.getElementById("modalDesc");
+      const modalStack = document.getElementById("modalStack");
+      const modalRepo = document.getElementById("modalRepo");
+      const modalClose = document.getElementById("modalClose");
+
+      function openProject(idx) {
+        const p = projects[idx];
+        if (!p) return;
+        modalTag.textContent = p.tag;
+        modalTitle.textContent = p.title;
+        modalDesc.textContent = p.desc;
+        modalStack.textContent = p.stack;
+        modalRepo.innerHTML = "";
+        const link = document.createElement("a");
+        link.href = "https://" + p.repo;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = p.repo;
+        modalRepo.appendChild(link);
+        modal.classList.add("open");
+      }
+
+      function closeModal() {
+        modal.classList.remove("open");
+      }
+
+      document.querySelectorAll(".project-detail-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openProject(Number(btn.dataset.project));
+        });
+      });
+
+      modalClose.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>
