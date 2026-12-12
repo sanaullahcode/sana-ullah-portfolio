@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sana Ullah — Software Engineer Portfolio</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050405'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23ef2b33' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f4f4f5' font-family='Impact,sans-serif' font-size='34'%3ES%3C/text%3E%3C/svg%3E"
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -13,8 +18,8 @@
   <style>
     :root {
       --bg: #050405;
-      --surface: rgba(8, 8, 10, 0.74);
-      --surface-strong: rgba(12, 12, 15, 0.86);
+      --surface: rgba(10, 10, 13, 0.76);
+      --surface-strong: rgba(15, 15, 19, 0.9);
       --border: rgba(255, 255, 255, 0.12);
       --border-soft: rgba(255, 255, 255, 0.07);
       --red: #d91f26;
@@ -49,9 +54,10 @@
       min-height: 100vh;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Fixed full-screen scroll animation canvas */
+    /* Fixed full-screen HD scroll animation canvas */
     #canvas {
       position: fixed;
       inset: 0;
@@ -63,15 +69,117 @@
       pointer-events: none;
     }
 
-    /* Subtle readability vignette without hiding the animation */
+    /* Studio readability vignette keeping the subject crystal clear */
     .canvas-scrim {
       position: fixed;
       inset: 0;
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(circle at 50% 42%, rgba(5, 4, 5, 0) 24%, rgba(5, 4, 5, 0.44) 78%, rgba(5, 4, 5, 0.68) 100%),
-        linear-gradient(to bottom, rgba(5, 4, 5, 0.3) 0%, rgba(5, 4, 5, 0.08) 30%, rgba(5, 4, 5, 0.28) 70%, rgba(5, 4, 5, 0.48) 100%);
+        radial-gradient(circle at 50% 42%, rgba(5, 4, 5, 0) 22%, rgba(5, 4, 5, 0.42) 72%, rgba(5, 4, 5, 0.72) 100%),
+        linear-gradient(to right, rgba(5, 4, 5, 0.56) 0%, rgba(5, 4, 5, 0.14) 28%, rgba(5, 4, 5, 0) 50%, rgba(5, 4, 5, 0.16) 72%, rgba(5, 4, 5, 0.52) 100%),
+        linear-gradient(to bottom, rgba(5, 4, 5, 0.36) 0%, rgba(5, 4, 5, 0.04) 24%, rgba(5, 4, 5, 0.22) 72%, rgba(5, 4, 5, 0.56) 100%);
+    }
+
+    /* Top scroll progress bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 100%;
+      z-index: 30;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--red) 0%, var(--red-bright) 70%, #ff6b71 100%);
+      box-shadow: 0 0 12px rgba(239, 43, 51, 0.75);
+      pointer-events: none;
+    }
+
+    /* Sticky frosted top header */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 15;
+      transition: background-color 0.28s ease, border-color 0.28s ease, backdrop-filter 0.28s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.scrolled {
+      background: rgba(7, 7, 9, 0.76);
+      backdrop-filter: blur(14px);
+      border-bottom-color: var(--border-soft);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 16px;
+      padding-bottom: 16px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .topbar-left strong {
+      display: block;
+      color: var(--red-bright);
+      font-weight: 600;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .topbar-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #d4d4d8;
+      text-decoration: none;
+      transition: color 0.2s ease;
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .topbar-right::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1px;
+      background: var(--red-bright);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s ease;
+    }
+
+    .topbar-right:hover,
+    .topbar-right.active {
+      color: #ffffff;
+    }
+
+    .topbar-right:hover::after,
+    .topbar-right.active::after {
+      transform: scaleX(1);
     }
 
     main {
@@ -102,89 +210,42 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding-top: 22px;
-      padding-bottom: 36px;
+      justify-content: flex-end;
+      padding-top: 86px;
+      padding-bottom: 40px;
       overflow: hidden;
     }
 
-    .topbar {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      position: relative;
-      z-index: 3;
-    }
-
-    .topbar-left {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      color: var(--muted);
-    }
-
-    .topbar-left strong {
-      display: block;
-      color: var(--red-bright);
-      font-weight: 600;
-    }
-
-    .topbar-nav {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .topbar-right {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    .topbar-right:hover {
-      color: var(--red-bright);
-    }
-
-    /* Giant red PORTFOLIO title layered subtly around the animation */
+    /* Giant red PORTFOLIO title framed cleanly around the subject */
     .hero-bg-word {
       position: absolute;
-      top: 46px;
+      top: 64px;
       left: 50%;
       transform: translateX(-50%);
       width: 100%;
-      max-width: 1400px;
+      max-width: 1440px;
       text-align: center;
       font-family: var(--font-display);
-      font-size: clamp(92px, 18.5vw, 240px);
+      font-size: clamp(92px, 18.5vw, 244px);
       line-height: 0.86;
-      letter-spacing: 0.015em;
-      color: rgba(217, 31, 38, 0.42);
+      letter-spacing: 0.025em;
+      color: rgba(217, 31, 38, 0.44);
       user-select: none;
       pointer-events: none;
       z-index: 1;
-      -webkit-mask-image: radial-gradient(ellipse 32% 62% at 50% 56%, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0.16) 44%, rgba(0, 0, 0, 0.92) 82%);
-      mask-image: radial-gradient(ellipse 32% 62% at 50% 56%, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0.16) 44%, rgba(0, 0, 0, 0.92) 82%);
+      -webkit-mask-image: radial-gradient(ellipse 30% 70% at 50% 60%, rgba(0, 0, 0, 0.01) 0%, rgba(0, 0, 0, 0.1) 46%, rgba(0, 0, 0, 0.92) 84%);
+      mask-image: radial-gradient(ellipse 30% 70% at 50% 60%, rgba(0, 0, 0, 0.01) 0%, rgba(0, 0, 0, 0.1) 46%, rgba(0, 0, 0, 0.92) 84%);
     }
 
     .hero-grid {
       position: relative;
       z-index: 3;
       display: grid;
-      grid-template-columns: minmax(270px, 390px) 1fr minmax(210px, 265px);
+      grid-template-columns: minmax(280px, 400px) 1fr minmax(215px, 265px);
       align-items: end;
       gap: 24px;
       margin-top: auto;
-      padding-top: clamp(48px, 7vh, 96px);
+      padding-top: clamp(32px, 6vh, 80px);
     }
 
     .hero-left {
@@ -200,36 +261,38 @@
       line-height: 1;
       margin-bottom: 6px;
       transform: rotate(-2deg);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
     }
 
     .hero-name {
       font-family: var(--font-display);
-      font-size: clamp(54px, 6vw, 82px);
+      font-size: clamp(56px, 6.2vw, 84px);
       line-height: 0.92;
       letter-spacing: 0.01em;
       text-transform: uppercase;
       color: var(--text);
       margin-bottom: 12px;
-      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.55);
+      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.72);
     }
 
     .hero-role {
       font-family: var(--font-display);
-      font-size: clamp(18px, 1.8vw, 24px);
+      font-size: clamp(19px, 1.85vw, 24px);
       line-height: 1.1;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--red-bright);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
     }
 
     .hero-bio {
-      font-size: 12.8px;
-      line-height: 1.6;
+      font-size: 13px;
+      line-height: 1.62;
       color: #e4e4e7;
-      max-width: 380px;
-      margin-bottom: 18px;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+      max-width: 390px;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.92);
     }
 
     .hero-worldwide {
@@ -241,10 +304,45 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--text);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
     }
 
     .hero-center-spacer {
       min-height: 300px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 4px;
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(244, 244, 245, 0.6);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .scroll-cue:hover {
+      color: var(--text);
+    }
+
+    .scroll-cue-line {
+      width: 1px;
+      height: 26px;
+      background: linear-gradient(to bottom, var(--red-bright), transparent);
+      animation: pulseLine 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseLine {
+      0%, 100% { opacity: 0.35; transform: scaleY(0.8); }
+      50% { opacity: 1; transform: scaleY(1.1); }
     }
 
     .hero-right {
@@ -262,15 +360,16 @@
       line-height: 1.45;
       color: #e4e4e7;
       max-width: 260px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
     }
 
     .circle-badge {
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(10, 10, 12, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(10, 10, 12, 0.62);
       backdrop-filter: blur(8px);
       display: inline-flex;
       align-items: center;
@@ -304,7 +403,8 @@
       font-size: clamp(30px, 2.8vw, 40px);
       line-height: 1;
       color: var(--red-bright);
-      min-width: 62px;
+      min-width: 64px;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7);
     }
 
     .stat-label {
@@ -313,14 +413,16 @@
       letter-spacing: 0.14em;
       line-height: 1.4;
       text-transform: uppercase;
-      color: #d4d4d8;
+      color: #e4e4e7;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
     }
 
     /* ================= SHARED SECTION HEADERS ================= */
     .section {
-      padding-top: 84px;
-      padding-bottom: 84px;
+      padding-top: 88px;
+      padding-bottom: 88px;
       border-top: 1px solid var(--border-soft);
+      scroll-margin-top: 64px;
     }
 
     .section-header {
@@ -334,10 +436,11 @@
 
     .section-title {
       font-family: var(--font-display);
-      font-size: clamp(26px, 2.5vw, 34px);
+      font-size: clamp(28px, 2.6vw, 36px);
       letter-spacing: 0.03em;
       text-transform: uppercase;
       color: var(--text);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
     }
 
     .view-all-btn {
@@ -371,7 +474,7 @@
       transition: transform 0.2s ease, color 0.2s ease;
     }
 
-    /* ================= SELECTED PROJECTS ================= */
+    /* ================= SELECTED PROJECTS (FEATURED + 3x2 BALANCED GRID) ================= */
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -380,24 +483,66 @@
 
     .project-card {
       background: var(--surface);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 18px;
-      transition: transform 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+      border-radius: 8px;
+      padding: 20px;
+      transition: transform 0.28s ease, border-color 0.28s ease, background 0.28s ease, box-shadow 0.28s ease;
       text-align: left;
       color: inherit;
       font-family: inherit;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(239, 43, 51, 0.85), rgba(239, 43, 51, 0.08));
+      opacity: 0;
+      transition: opacity 0.28s ease;
     }
 
     .project-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(217, 31, 38, 0.58);
+      border-color: rgba(239, 43, 51, 0.52);
       background: var(--surface-strong);
+      box-shadow: 0 18px 42px -18px rgba(217, 31, 38, 0.34);
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-card.featured {
+      grid-column: span 3;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      align-items: center;
+      gap: 28px;
+      padding: 24px 26px;
+      border-color: rgba(239, 43, 51, 0.34);
+      background: linear-gradient(125deg, rgba(16, 12, 14, 0.82) 0%, rgba(10, 10, 13, 0.78) 100%);
+    }
+
+    .project-card.featured::before {
+      opacity: 0.75;
+    }
+
+    .project-card.featured .project-footer {
+      border-top: none;
+      padding-top: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      border-left: 1px solid var(--border);
+      padding-left: 26px;
     }
 
     .project-card-top {
@@ -408,14 +553,14 @@
 
     .project-card-head {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
 
     .project-index {
       font-family: var(--font-display);
-      font-size: 26px;
+      font-size: 28px;
       line-height: 1;
       color: var(--red-bright);
       flex-shrink: 0;
@@ -426,24 +571,28 @@
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--muted);
-      padding: 4px 8px;
+      color: #d4d4d8;
+      padding: 4px 9px;
       border: 1px solid var(--border);
       border-radius: 3px;
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.04);
     }
 
     .project-title {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 600;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       color: var(--text);
       line-height: 1.35;
     }
 
+    .project-card.featured .project-title {
+      font-size: 19px;
+    }
+
     .project-desc {
-      font-size: 12.5px;
-      line-height: 1.6;
+      font-size: 12.8px;
+      line-height: 1.62;
       color: #d4d4d8;
     }
 
@@ -454,12 +603,12 @@
     }
 
     .stack-pill {
-      padding: 4px 8px;
-      font-size: 10px;
+      padding: 4px 9px;
+      font-size: 10.5px;
       font-weight: 500;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: #e4e4e7;
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border-soft);
       border-radius: 3px;
     }
@@ -468,7 +617,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       padding-top: 12px;
       border-top: 1px solid var(--border-soft);
     }
@@ -476,8 +625,8 @@
     .project-github {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 10.5px;
+      gap: 7px;
+      font-size: 10.8px;
       font-weight: 500;
       color: var(--muted);
       text-decoration: none;
@@ -486,29 +635,35 @@
       transition: color 0.2s ease;
     }
 
-    .project-github:hover {
+    .project-github svg {
+      flex-shrink: 0;
       color: var(--red-bright);
     }
 
+    .project-github:hover {
+      color: #ffffff;
+    }
+
     .project-detail-btn {
-      background: transparent;
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       border-radius: 4px;
       color: var(--text);
       font-family: var(--font-sans);
       font-size: 10px;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      padding: 5px 10px;
+      padding: 6px 11px;
       cursor: pointer;
       flex-shrink: 0;
-      transition: border-color 0.2s ease, color 0.2s ease;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
     }
 
     .project-detail-btn:hover {
       border-color: var(--red-bright);
-      color: var(--red-bright);
+      background: rgba(217, 31, 38, 0.16);
+      color: #ffffff;
     }
 
     /* ================= EDUCATION & SKILLS / ABOUT ================= */
@@ -521,9 +676,9 @@
 
     .glass-panel {
       background: var(--surface);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 28px;
       display: flex;
       flex-direction: column;
@@ -586,14 +741,14 @@
     }
 
     .edu-honor {
-      margin-top: 6px;
+      margin-top: 8px;
       display: inline-block;
       font-size: 11px;
       font-weight: 600;
       color: #fde68a;
-      background: rgba(217, 31, 38, 0.16);
-      border: 1px solid rgba(239, 43, 51, 0.35);
-      padding: 3px 9px;
+      background: rgba(217, 31, 38, 0.18);
+      border: 1px solid rgba(239, 43, 51, 0.38);
+      padding: 3px 10px;
       border-radius: 3px;
     }
 
@@ -631,10 +786,10 @@
 
     /* Quote / Career Goal Panel */
     .quote-panel {
-      background: linear-gradient(155deg, rgba(162, 20, 26, 0.76) 0%, rgba(56, 6, 10, 0.84) 100%);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(239, 43, 51, 0.35);
-      border-radius: 6px;
+      background: linear-gradient(155deg, rgba(162, 20, 26, 0.78) 0%, rgba(52, 6, 10, 0.86) 100%);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(239, 43, 51, 0.38);
+      border-radius: 8px;
       padding: 30px 26px;
       display: flex;
       flex-direction: column;
@@ -731,7 +886,7 @@
       height: 36px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(15, 15, 18, 0.78);
+      background: rgba(15, 15, 18, 0.8);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -781,8 +936,8 @@
     .exp-bullets li {
       position: relative;
       padding-left: 14px;
-      font-size: 12.5px;
-      line-height: 1.55;
+      font-size: 12.6px;
+      line-height: 1.58;
       color: #d4d4d8;
     }
 
@@ -873,8 +1028,9 @@
     /* ================= LET'S WORK TOGETHER / CONTACT ================= */
     .contact-section {
       padding-top: 92px;
-      padding-bottom: 104px;
+      padding-bottom: 108px;
       border-top: 1px solid var(--border-soft);
+      scroll-margin-top: 64px;
     }
 
     .contact-grid {
@@ -886,22 +1042,22 @@
 
     .contact-heading {
       font-family: var(--font-display);
-      font-size: clamp(40px, 5vw, 64px);
+      font-size: clamp(42px, 5vw, 66px);
       line-height: 0.96;
       letter-spacing: 0.02em;
       text-transform: uppercase;
       color: var(--text);
       margin-bottom: 18px;
-      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.85);
     }
 
     .contact-desc {
       font-size: 14px;
       line-height: 1.65;
-      color: #d4d4d8;
+      color: #e4e4e7;
       max-width: 420px;
       margin-bottom: 28px;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.92);
     }
 
     .freelance-cta {
@@ -913,7 +1069,8 @@
       font-weight: 600;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: var(--red-bright);
+      color: #ff474f;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
       transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
@@ -923,9 +1080,9 @@
 
     .contact-list {
       background: var(--surface);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 24px 28px;
       display: flex;
       flex-direction: column;
@@ -957,7 +1114,7 @@
       height: 38px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(217, 31, 38, 0.1);
+      background: rgba(217, 31, 38, 0.12);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -982,13 +1139,33 @@
       word-break: break-word;
     }
 
+    .copy-pill {
+      margin-left: auto;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 4px 8px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .copy-pill:hover {
+      border-color: var(--red-bright);
+      color: #ffffff;
+    }
+
     /* ================= PROJECT MODAL ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 20;
-      background: rgba(5, 4, 5, 0.78);
-      backdrop-filter: blur(10px);
+      z-index: 25;
+      background: rgba(5, 4, 5, 0.8);
+      backdrop-filter: blur(12px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1005,9 +1182,9 @@
 
     .modal-dialog {
       width: 100%;
-      max-width: 640px;
-      background: rgba(14, 14, 17, 0.94);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      max-width: 660px;
+      background: rgba(14, 14, 18, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 8px;
       padding: 28px;
       color: var(--text);
@@ -1077,6 +1254,7 @@
       gap: 16px;
       border-top: 1px solid var(--border-soft);
       padding-top: 16px;
+      margin-bottom: 20px;
     }
 
     .modal-spec-label {
@@ -1104,6 +1282,58 @@
       text-decoration: underline;
     }
 
+    .modal-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 14px;
+    }
+
+    .modal-nav-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .modal-nav-btn:hover {
+      border-color: var(--red-bright);
+      color: var(--red-bright);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 40;
+      background: rgba(16, 16, 20, 0.94);
+      border: 1px solid rgba(239, 43, 51, 0.45);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     /* Reveal animation for sections */
     .reveal {
       opacity: 0;
@@ -1120,7 +1350,7 @@
     @media (max-width: 1080px) {
       .hero-grid {
         grid-template-columns: 1fr 1fr;
-        padding-top: 160px;
+        padding-top: 120px;
       }
 
       .hero-center-spacer {
@@ -1129,6 +1359,20 @@
 
       .projects-grid {
         grid-template-columns: repeat(2, 1fr);
+      }
+
+      .project-card.featured {
+        grid-column: span 2;
+        grid-template-columns: 1fr;
+      }
+
+      .project-card.featured .project-footer {
+        border-left: none;
+        padding-left: 0;
+        border-top: 1px solid var(--border-soft);
+        padding-top: 12px;
+        flex-direction: row;
+        align-items: center;
       }
 
       .details-grid {
@@ -1148,24 +1392,29 @@
     @media (max-width: 720px) {
       .hero {
         min-height: 100vh;
+        padding-top: 104px;
       }
 
       .topbar {
         flex-direction: column;
-        gap: 10px;
+        align-items: flex-start;
+        gap: 8px;
+        padding-top: 12px;
+        padding-bottom: 12px;
       }
 
       .topbar-nav {
         justify-content: flex-start;
+        gap: 12px;
       }
 
       .hero-bg-word {
-        top: 84px;
+        top: 96px;
       }
 
       .hero-grid {
         grid-template-columns: 1fr;
-        padding-top: 190px;
+        padding-top: 140px;
       }
 
       .projects-grid,
@@ -1175,6 +1424,7 @@
         grid-template-columns: 1fr;
       }
 
+      .project-card.featured,
       .quote-panel {
         grid-column: span 1;
       }
@@ -1182,33 +1432,36 @@
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <canvas id="canvas"></canvas>
   <div class="canvas-scrim" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="topbar container">
+      <a href="#top" class="topbar-left">
+        <div>
+          <strong>SOFTWARE ENGINEER</strong>
+          ISLAMABAD, PAKISTAN
+        </div>
+        <span class="sparkle" aria-hidden="true">✦</span>
+      </a>
+
+      <nav class="topbar-nav" aria-label="Primary navigation">
+        <a href="#projects" class="topbar-right">PROJECTS</a>
+        <a href="#about" class="topbar-right">EDUCATION &amp; SKILLS</a>
+        <a href="#experience" class="topbar-right">EXPERIENCE</a>
+        <a href="#credentials" class="topbar-right">ACHIEVEMENTS</a>
+        <a href="#contact" class="topbar-right">
+          <span>CONTACT</span>
+          <span class="sparkle" aria-hidden="true">✦</span>
+        </a>
+      </nav>
+    </div>
+  </header>
 
   <main>
     <!-- SECTION 1: HERO -->
     <section class="hero container" id="top">
-      <header class="topbar">
-        <div class="topbar-left">
-          <div>
-            <strong>SOFTWARE ENGINEER</strong>
-            ISLAMABAD, PAKISTAN
-          </div>
-          <span class="sparkle" aria-hidden="true">✦</span>
-        </div>
-
-        <nav class="topbar-nav" aria-label="Primary navigation">
-          <a href="#projects" class="topbar-right">PROJECTS</a>
-          <a href="#about" class="topbar-right">EDUCATION &amp; SKILLS</a>
-          <a href="#experience" class="topbar-right">EXPERIENCE</a>
-          <a href="#credentials" class="topbar-right">ACHIEVEMENTS</a>
-          <a href="#contact" class="topbar-right">
-            <span>CONTACT</span>
-            <span class="sparkle" aria-hidden="true">✦</span>
-          </a>
-        </nav>
-      </header>
-
       <div class="hero-bg-word" aria-hidden="true">PORTFOLIO</div>
 
       <div class="hero-grid">
@@ -1232,7 +1485,12 @@
           </div>
         </div>
 
-        <div class="hero-center-spacer" aria-hidden="true"></div>
+        <div class="hero-center-spacer">
+          <a href="#projects" class="scroll-cue" aria-label="Scroll to selected projects">
+            <span>SCROLL</span>
+            <span class="scroll-cue-line" aria-hidden="true"></span>
+          </a>
+        </div>
 
         <div class="hero-right">
           <div class="hero-tagline">
@@ -1271,8 +1529,8 @@
       </div>
 
       <div class="projects-grid">
-        <!-- Project 01 -->
-        <article class="project-card">
+        <!-- Project 01 (Featured Banner Card) -->
+        <article class="project-card featured">
           <div class="project-card-top">
             <div class="project-card-head">
               <span class="project-index">01</span>
@@ -1291,6 +1549,9 @@
           </div>
           <div class="project-footer">
             <a href="https://github.com/sanaullahcode/inovine-procurement" target="_blank" rel="noopener noreferrer" class="project-github">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
               <span>github.com/sanaullahcode/inovine-procurement</span>
             </a>
             <button type="button" class="project-detail-btn" data-project="0">DETAILS</button>
@@ -1317,6 +1578,9 @@
           </div>
           <div class="project-footer">
             <a href="https://github.com/sanaullahcode/islamabad-uni-hub" target="_blank" rel="noopener noreferrer" class="project-github">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
               <span>github.com/sanaullahcode/islamabad-uni-hub</span>
             </a>
             <button type="button" class="project-detail-btn" data-project="1">DETAILS</button>
@@ -1344,6 +1608,9 @@
           </div>
           <div class="project-footer">
             <a href="https://github.com/sanaullahcode/sana_crew_ai" target="_blank" rel="noopener noreferrer" class="project-github">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
               <span>github.com/sanaullahcode/sana_crew_ai</span>
             </a>
             <button type="button" class="project-detail-btn" data-project="2">DETAILS</button>
@@ -1370,6 +1637,9 @@
           </div>
           <div class="project-footer">
             <a href="https://github.com/sanaullahcode/stock-ai-project" target="_blank" rel="noopener noreferrer" class="project-github">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
               <span>github.com/sanaullahcode/stock-ai-project</span>
             </a>
             <button type="button" class="project-detail-btn" data-project="3">DETAILS</button>
@@ -1395,6 +1665,9 @@
           </div>
           <div class="project-footer">
             <a href="https://github.com/sanaullahcode/hiring-agent-by-Sana-Ullah" target="_blank" rel="noopener noreferrer" class="project-github">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
               <span>github.com/sanaullahcode/hiring-agent-by-Sana-Ullah</span>
             </a>
             <button type="button" class="project-detail-btn" data-project="4">DETAILS</button>
@@ -1423,6 +1696,9 @@
           </div>
           <div class="project-footer">
             <a href="https://github.com/sanaullahcode/Cybersecurity-Projects" target="_blank" rel="noopener noreferrer" class="project-github">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
               <span>github.com/sanaullahcode/Cybersecurity-Projects</span>
             </a>
             <button type="button" class="project-detail-btn" data-project="5">DETAILS</button>
@@ -1453,6 +1729,9 @@
           </div>
           <div class="project-footer">
             <a href="https://github.com/sanaullahcode/student-lms" target="_blank" rel="noopener noreferrer" class="project-github">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
               <span>github.com/sanaullahcode/student-lms</span>
             </a>
             <button type="button" class="project-detail-btn" data-project="6">DETAILS</button>
@@ -1800,7 +2079,7 @@
         </div>
 
         <div class="contact-list">
-          <a href="mailto:sanaullahkakar901@gmail.com" class="contact-item">
+          <div class="contact-item">
             <span class="contact-icon" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="4" width="20" height="16" rx="2"></rect>
@@ -1809,11 +2088,12 @@
             </span>
             <div>
               <span class="contact-label">Email</span>
-              <span class="contact-value">sanaullahkakar901@gmail.com</span>
+              <a href="mailto:sanaullahkakar901@gmail.com" class="contact-value" style="color: inherit; text-decoration: none;">sanaullahkakar901@gmail.com</a>
             </div>
-          </a>
+            <button type="button" class="copy-pill" data-copy="sanaullahkakar901@gmail.com">COPY</button>
+          </div>
 
-          <a href="tel:+923465259049" class="contact-item">
+          <div class="contact-item">
             <span class="contact-icon" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path>
@@ -1821,9 +2101,10 @@
             </span>
             <div>
               <span class="contact-label">Phone</span>
-              <span class="contact-value">+92 346 5259049</span>
+              <a href="tel:+923465259049" class="contact-value" style="color: inherit; text-decoration: none;">+92 346 5259049</a>
             </div>
-          </a>
+            <button type="button" class="copy-pill" data-copy="+92 346 5259049">COPY</button>
+          </div>
 
           <a href="https://github.com/sanaullahcode" target="_blank" rel="noopener noreferrer" class="contact-item">
             <span class="contact-icon" aria-hidden="true">
@@ -1889,20 +2170,40 @@
           <div class="modal-spec-val" id="modalRepo"></div>
         </div>
       </div>
+      <div class="modal-nav">
+        <button type="button" class="modal-nav-btn" id="modalPrev">← PREV PROJECT</button>
+        <button type="button" class="modal-nav-btn" id="modalNext">NEXT PROJECT →</button>
+      </div>
     </div>
   </div>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
     (() => {
-      const FRAME_COUNT = 238;
+      // Deduplicated sequence of the 192 unique motion frames (eliminating 46 duplicate ezgif hold frames)
+      const UNIQUE_FRAME_NUMS = [
+        1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 24, 25, 26, 27,
+        29, 30, 31, 32, 34, 35, 36, 37, 39, 40, 41, 42, 44, 45, 46, 47, 49, 50, 51, 52, 54, 55,
+        56, 57, 59, 60, 61, 62, 64, 65, 66, 67, 69, 70, 71, 72, 74, 75, 76, 77, 79, 80, 81, 82,
+        84, 85, 86, 87, 89, 90, 91, 92, 94, 95, 96, 97, 99, 100, 101, 102, 104, 105, 106, 107,
+        109, 110, 111, 112, 114, 115, 116, 117, 119, 120, 121, 122, 124, 125, 126, 127, 129, 130,
+        131, 132, 134, 135, 136, 137, 139, 140, 141, 142, 144, 145, 146, 147, 149, 150, 151, 152,
+        154, 155, 156, 157, 159, 160, 161, 162, 164, 165, 166, 167, 169, 170, 171, 172, 174, 175,
+        176, 177, 179, 180, 181, 182, 184, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 197,
+        199, 200, 201, 202, 204, 205, 206, 207, 209, 210, 211, 212, 214, 215, 216, 217, 219, 220,
+        221, 222, 224, 225, 226, 227, 229, 230, 231, 232, 234, 235, 236, 237
+      ];
+      const FRAME_COUNT = UNIQUE_FRAME_NUMS.length;
       const FRAME_PREFIX = "ezgif-frame-";
       const FRAME_EXT = ".jpg";
-      const SMOOTHING_SPEED = 10;
+      const SMOOTHING_SPEED = 11;
 
       const canvas = document.getElementById("canvas");
-      const ctx = canvas.getContext("2d", { alpha: false });
+      const scrollProgressEl = document.getElementById("scrollProgress");
+      const siteHeader = document.getElementById("siteHeader");
 
-      const frames = new Array(FRAME_COUNT).fill(null);
+      const images = new Array(FRAME_COUNT).fill(null);
       let canvasWidth = 0;
       let canvasHeight = 0;
       let targetProgress = 0;
@@ -1912,12 +2213,289 @@
       let dirty = true;
 
       function frameUrl(index) {
-        const num = String(index + 1).padStart(3, "0");
+        const num = String(UNIQUE_FRAME_NUMS[index]).padStart(3, "0");
         return FRAME_PREFIX + num + FRAME_EXT;
       }
 
+      function findNearestLoadedIndex(index) {
+        if (images[index]) return index;
+        for (let offset = 1; offset < FRAME_COUNT; offset++) {
+          if (index - offset >= 0 && images[index - offset]) return index - offset;
+          if (index + offset < FRAME_COUNT && images[index + offset]) return index + offset;
+        }
+        return -1;
+      }
+
+      // ================= WEBGL2 HD UPSCALER + DEBLOCK + CAS SHADER =================
+      function initWebGL2() {
+        const gl = canvas.getContext("webgl2", {
+          alpha: false,
+          antialias: false,
+          powerPreference: "high-performance",
+          preserveDrawingBuffer: false
+        });
+        if (!gl) return null;
+
+        const vsSource = `#version 300 es
+          out vec2 vUv;
+          void main() {
+            vec2 pos = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
+            vUv = vec2(pos.x, 1.0 - pos.y);
+            gl_Position = vec4(pos * 2.0 - 1.0, 0.0, 1.0);
+          }
+        `;
+
+        // Catmull-Rom 16-tap bicubic sampling + dark-tone JPEG deblocking + CAS sharpening + shadow dither
+        const fsSource = `#version 300 es
+          precision highp float;
+          in vec2 vUv;
+          out vec4 fragColor;
+
+          uniform sampler2D uTexA;
+          uniform sampler2D uTexB;
+          uniform float uBlend;
+          uniform vec2 uTexSize;
+          uniform vec2 uCanvasSize;
+
+          vec2 computeCoverUv(vec2 uv) {
+            float canvasAspect = uCanvasSize.x / max(uCanvasSize.y, 1.0);
+            float texAspect = uTexSize.x / max(uTexSize.y, 1.0);
+            vec2 scale = vec2(1.0);
+            vec2 offset = vec2(0.0);
+
+            if (canvasAspect > texAspect) {
+              scale.y = texAspect / canvasAspect;
+              offset.y = (1.0 - scale.y) * 0.24;
+            } else {
+              scale.x = canvasAspect / texAspect;
+              offset.x = (1.0 - scale.x) * 0.5;
+            }
+            return uv * scale + offset;
+          }
+
+          vec4 catmullRom(sampler2D tex, vec2 uv) {
+            vec2 texel = 1.0 / uTexSize;
+            vec2 pos = uv * uTexSize - 0.5;
+            vec2 f = fract(pos);
+            vec2 f2 = f * f;
+            vec2 f3 = f2 * f;
+
+            vec2 w0 = -0.5 * f3 + f2 - 0.5 * f;
+            vec2 w1 = 1.5 * f3 - 2.5 * f2 + 1.0;
+            vec2 w2 = -1.5 * f3 + 2.0 * f2 + 0.5 * f;
+            vec2 w3 = 0.5 * f3 - 0.5 * f2;
+
+            vec2 w12 = w1 + w2;
+            vec2 tc12 = (floor(pos) + 0.5 + w2 / max(w12, vec2(1e-4))) * texel;
+            vec2 tc0 = (floor(pos) - 0.5) * texel;
+            vec2 tc3 = (floor(pos) + 2.5) * texel;
+
+            vec4 s0 = texture(tex, vec2(tc12.x, tc0.y)) * w12.x +
+                      texture(tex, vec2(tc0.x,  tc0.y)) * w0.x +
+                      texture(tex, vec2(tc3.x,  tc0.y)) * w3.x;
+
+            vec4 s1 = texture(tex, vec2(tc12.x, tc12.y)) * w12.x +
+                      texture(tex, vec2(tc0.x,  tc12.y)) * w0.x +
+                      texture(tex, vec2(tc3.x,  tc12.y)) * w3.x;
+
+            vec4 s2 = texture(tex, vec2(tc12.x, tc3.y)) * w12.x +
+                      texture(tex, vec2(tc0.x,  tc3.y)) * w0.x +
+                      texture(tex, vec2(tc3.x,  tc3.y)) * w3.x;
+
+            return s0 * w0.y + s1 * w12.y + s2 * w3.y;
+          }
+
+          vec3 sampleFrame(vec2 uv) {
+            vec3 a = catmullRom(uTexA, uv).rgb;
+            if (uBlend <= 0.002) return clamp(a, 0.0, 1.0);
+            vec3 b = catmullRom(uTexB, uv).rgb;
+            return clamp(mix(a, b, uBlend), 0.0, 1.0);
+          }
+
+          float luma(vec3 c) {
+            return dot(c, vec3(0.2126, 0.7152, 0.0722));
+          }
+
+          float hash12(vec2 p) {
+            vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+            p3 += dot(p3, p3.yzx + 33.33);
+            return fract((p3.x + p3.y) * p3.z);
+          }
+
+          void main() {
+            vec2 uv = computeCoverUv(vUv);
+            vec2 px = 1.0 / uTexSize;
+
+            vec3 c = sampleFrame(uv);
+            vec3 n = sampleFrame(uv + vec2(0.0, -px.y));
+            vec3 s = sampleFrame(uv + vec2(0.0,  px.y));
+            vec3 e = sampleFrame(uv + vec2( px.x, 0.0));
+            vec3 w = sampleFrame(uv + vec2(-px.x, 0.0));
+
+            // 1. Dark-shadow JPEG block & banding smoothing (only in quiet shadow regions)
+            vec3 avg4 = (n + s + e + w) * 0.25;
+            float maxDiff = max(
+              max(length(c - n), length(c - s)),
+              max(length(c - e), length(c - w))
+            );
+            float lum = luma(c);
+            float shadowMask = (1.0 - smoothstep(0.02, 0.14, lum)) * (1.0 - smoothstep(0.015, 0.06, maxDiff));
+            c = mix(c, avg4, shadowMask * 0.65);
+
+            // 2. FidelityFX-style Contrast-Adaptive Sharpening (CAS) for crisp edges without noise amplification
+            vec3 mn = min(c, min(min(n, s), min(e, w)));
+            vec3 mx = max(c, max(max(n, s), max(e, w)));
+            vec3 amp = clamp(min(mn, 1.0 - mx) / max(mx, vec3(1e-4)), 0.0, 1.0);
+            amp = sqrt(amp);
+            float peak = -1.0 / mix(8.0, 5.2, 0.82);
+            vec3 weight = amp * peak;
+            float detailMask = smoothstep(0.03, 0.14, lum);
+            vec3 sharpened = clamp((c + (n + s + e + w) * weight) / (1.0 + 4.0 * weight), 0.0, 1.0);
+            c = mix(c, sharpened, detailMask * 0.88);
+
+            // 3. Clean studio black crush matching #050405 + subtle crimson rim vibrancy
+            c = smoothstep(vec3(0.014, 0.012, 0.014), vec3(1.0), c);
+            float redBoost = max(0.0, c.r - max(c.g, c.b));
+            c.r = clamp(c.r + redBoost * 0.06, 0.0, 1.0);
+            c = max(c, vec3(0.0196, 0.0157, 0.0196));
+
+            // 4. Triangular micro-dither to eliminate 8-bit dark gradient banding
+            float dither = (hash12(gl_FragCoord.xy) + hash12(gl_FragCoord.xy + 17.3) - 1.0) * (1.1 / 255.0);
+            c = clamp(c + dither, 0.0, 1.0);
+
+            fragColor = vec4(c, 1.0);
+          }
+        `;
+
+        function compile(type, src) {
+          const shader = gl.createShader(type);
+          gl.shaderSource(shader, src);
+          gl.compileShader(shader);
+          if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+            return null;
+          }
+          return shader;
+        }
+
+        const vs = compile(gl.VERTEX_SHADER, vsSource);
+        const fs = compile(gl.FRAGMENT_SHADER, fsSource);
+        if (!vs || !fs) return null;
+
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+
+        gl.useProgram(prog);
+
+        const vao = gl.createVertexArray();
+        gl.bindVertexArray(vao);
+
+        const uTexA = gl.getUniformLocation(prog, "uTexA");
+        const uTexB = gl.getUniformLocation(prog, "uTexB");
+        const uBlend = gl.getUniformLocation(prog, "uBlend");
+        const uTexSize = gl.getUniformLocation(prog, "uTexSize");
+        const uCanvasSize = gl.getUniformLocation(prog, "uCanvasSize");
+
+        gl.uniform1i(uTexA, 0);
+        gl.uniform1i(uTexB, 1);
+
+        // GPU Texture LRU Cache (max 48 textures in VRAM)
+        const MAX_CACHED_TEXTURES = 48;
+        const texCache = new Map();
+
+        function getTexture(frameIdx) {
+          const img = images[frameIdx];
+          if (!img) return null;
+
+          if (texCache.has(frameIdx)) {
+            const tex = texCache.get(frameIdx);
+            texCache.delete(frameIdx);
+            texCache.set(frameIdx, tex);
+            return tex;
+          }
+
+          if (texCache.size >= MAX_CACHED_TEXTURES) {
+            const oldestKey = texCache.keys().next().value;
+            gl.deleteTexture(texCache.get(oldestKey));
+            texCache.delete(oldestKey);
+          }
+
+          const tex = gl.createTexture();
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+          texCache.set(frameIdx, tex);
+          return tex;
+        }
+
+        return {
+          render(idxA, idxB, frac) {
+            const texA = getTexture(idxA);
+            if (!texA) return;
+            const texB = getTexture(idxB) || texA;
+            const imgA = images[idxA];
+
+            gl.viewport(0, 0, canvasWidth, canvasHeight);
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindTexture(gl.TEXTURE_2D, texA);
+            gl.activeTexture(gl.TEXTURE1);
+            gl.bindTexture(gl.TEXTURE_2D, texB);
+
+            gl.uniform1f(uBlend, texA === texB ? 0 : frac);
+            gl.uniform2f(uTexSize, imgA.naturalWidth || 1280, imgA.naturalHeight || 720);
+            gl.uniform2f(uCanvasSize, canvasWidth, canvasHeight);
+
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+          }
+        };
+      }
+
+      // ================= 2D FALLBACK RENDERER =================
+      function init2DFallback() {
+        const ctx = canvas.getContext("2d", { alpha: false });
+        if (!ctx) return null;
+
+        function drawCover(source, alpha) {
+          const srcW = source.naturalWidth || source.width;
+          const srcH = source.naturalHeight || source.height;
+          if (!srcW || !srcH) return;
+          const scale = Math.max(canvasWidth / srcW, canvasHeight / srcH);
+          const drawW = srcW * scale;
+          const drawH = srcH * scale;
+          const offsetX = (canvasWidth - drawW) * 0.5;
+          const offsetY = (canvasHeight - drawH) * 0.24;
+          ctx.globalAlpha = alpha;
+          ctx.drawImage(source, offsetX, offsetY, drawW, drawH);
+        }
+
+        return {
+          render(idxA, idxB, frac) {
+            const imgA = images[idxA];
+            const imgB = images[idxB];
+            if (!imgA) return;
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = "#050405";
+            ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+            drawCover(imgA, 1);
+            if (frac > 0.002 && imgB && imgB !== imgA) {
+              drawCover(imgB, frac);
+            }
+            ctx.globalAlpha = 1;
+          }
+        };
+      }
+
+      const renderer = initWebGL2() || init2DFallback();
+
       function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
         const w = Math.floor(window.innerWidth * dpr);
         const h = Math.floor(window.innerHeight * dpr);
         if (w !== canvasWidth || h !== canvasHeight) {
@@ -1935,51 +2513,16 @@
         return Math.min(1, Math.max(0, window.scrollY / maxScroll));
       }
 
-      function findNearestLoaded(index) {
-        if (frames[index]) return frames[index];
-        for (let offset = 1; offset < FRAME_COUNT; offset++) {
-          if (index - offset >= 0 && frames[index - offset]) return frames[index - offset];
-          if (index + offset < FRAME_COUNT && frames[index + offset]) return frames[index + offset];
-        }
-        return null;
-      }
-
-      function drawCover(source, alpha) {
-        if (!source) return;
-        const srcW = source.width || source.naturalWidth;
-        const srcH = source.height || source.naturalHeight;
-        if (!srcW || !srcH) return;
-
-        const scale = Math.max(canvasWidth / srcW, canvasHeight / srcH);
-        const drawW = srcW * scale;
-        const drawH = srcH * scale;
-        const offsetX = (canvasWidth - drawW) * 0.5;
-        const offsetY = (canvasHeight - drawH) * 0.25;
-
-        ctx.globalAlpha = alpha;
-        ctx.drawImage(source, offsetX, offsetY, drawW, drawH);
-      }
-
       function render(floatIndex) {
-        const idxA = Math.min(FRAME_COUNT - 1, Math.max(0, Math.floor(floatIndex)));
-        const idxB = Math.min(FRAME_COUNT - 1, idxA + 1);
-        const frac = floatIndex - idxA;
+        if (!renderer) return;
+        const rawA = Math.min(FRAME_COUNT - 1, Math.max(0, Math.floor(floatIndex)));
+        const rawB = Math.min(FRAME_COUNT - 1, rawA + 1);
+        const frac = floatIndex - rawA;
 
-        const frameA = findNearestLoaded(idxA);
-        const frameB = findNearestLoaded(idxB);
-        if (!frameA) return;
-
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = "high";
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = "#050405";
-        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
-
-        drawCover(frameA, 1);
-        if (frac > 0.001 && frameB && frameB !== frameA) {
-          drawCover(frameB, frac);
-        }
-        ctx.globalAlpha = 1;
+        const idxA = findNearestLoadedIndex(rawA);
+        if (idxA < 0) return;
+        const idxB = findNearestLoadedIndex(rawB);
+        renderer.render(idxA, idxB < 0 ? idxA : idxB, frac);
       }
 
       function tick(now) {
@@ -2010,17 +2553,9 @@
         return new Promise((resolve) => {
           const img = new Image();
           img.decoding = "async";
-          img.onload = async () => {
-            try {
-              if (typeof createImageBitmap === "function") {
-                frames[index] = await createImageBitmap(img);
-              } else {
-                frames[index] = img;
-              }
-            } catch {
-              frames[index] = img;
-            }
-            if (index === 0 || Math.abs(index - currentProgress * (FRAME_COUNT - 1)) < 2) {
+          img.onload = () => {
+            images[index] = img;
+            if (index === 0 || Math.abs(index - currentProgress * (FRAME_COUNT - 1)) < 3) {
               dirty = true;
             }
             resolve();
@@ -2032,35 +2567,60 @@
 
       async function preloadAll() {
         await loadFrame(0);
-        const CONCURRENCY = 8;
-        let nextIndex = 1;
+        // Load keyframe milestones first so quick scrolls always have nearby frames ready
+        const priority = [];
+        for (let i = 4; i < FRAME_COUNT; i += 8) priority.push(i);
+        const rest = [];
+        const seen = new Set([0, ...priority]);
+        for (let i = 1; i < FRAME_COUNT; i++) {
+          if (!seen.has(i)) rest.push(i);
+        }
+        const queue = [...priority, ...rest];
+        let cursor = 0;
 
         async function worker() {
-          while (nextIndex < FRAME_COUNT) {
-            const idx = nextIndex++;
+          while (cursor < queue.length) {
+            const idx = queue[cursor++];
             await loadFrame(idx);
           }
         }
 
         const workers = [];
-        for (let i = 0; i < CONCURRENCY; i++) {
-          workers.push(worker());
-        }
+        for (let i = 0; i < 8; i++) workers.push(worker());
         await Promise.all(workers);
       }
 
-      window.addEventListener(
-        "scroll",
-        () => {
-          targetProgress = getScrollProgress();
-        },
-        { passive: true }
-      );
+      // Scroll UI updates (progress bar + frosted header + active nav)
+      const navLinks = Array.from(document.querySelectorAll(".topbar-nav a[href^='#']"));
+      const sections = navLinks
+        .map((a) => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
 
-      window.addEventListener("resize", resize, { passive: true });
+      function updateScrollUI() {
+        targetProgress = getScrollProgress();
+        scrollProgressEl.style.transform = `scaleX(${targetProgress})`;
+        siteHeader.classList.toggle("scrolled", window.scrollY > 24);
+
+        const triggerY = window.scrollY + window.innerHeight * 0.38;
+        let activeId = "";
+        for (const sec of sections) {
+          if (sec.offsetTop <= triggerY) {
+            activeId = "#" + sec.id;
+          }
+        }
+        for (const link of navLinks) {
+          link.classList.toggle("active", link.getAttribute("href") === activeId);
+        }
+      }
+
+      window.addEventListener("scroll", updateScrollUI, { passive: true });
+      window.addEventListener("resize", () => {
+        resize();
+        updateScrollUI();
+      }, { passive: true });
 
       resize();
-      targetProgress = getScrollProgress();
+      updateScrollUI();
       currentProgress = targetProgress;
       preloadAll();
       requestAnimationFrame(tick);
@@ -2076,14 +2636,14 @@
               }
             }
           },
-          { threshold: 0.08 }
+          { threshold: 0.06 }
         );
         revealEls.forEach((el) => observer.observe(el));
       } else {
         revealEls.forEach((el) => el.classList.add("visible"));
       }
 
-      // Interactive project modal
+      // Interactive project modal with Prev / Next navigation
       const projects = [
         {
           tag: "01 · INDEPENDENT CAPSTONE PROJECT",
@@ -2143,10 +2703,13 @@
       const modalStack = document.getElementById("modalStack");
       const modalRepo = document.getElementById("modalRepo");
       const modalClose = document.getElementById("modalClose");
+      const modalPrev = document.getElementById("modalPrev");
+      const modalNext = document.getElementById("modalNext");
+      let currentProjectIdx = 0;
 
       function openProject(idx) {
-        const p = projects[idx];
-        if (!p) return;
+        currentProjectIdx = (idx + projects.length) % projects.length;
+        const p = projects[currentProjectIdx];
         modalTag.textContent = p.tag;
         modalTitle.textContent = p.title;
         modalDesc.textContent = p.desc;
@@ -2171,12 +2734,39 @@
         });
       });
 
+      modalPrev.addEventListener("click", () => openProject(currentProjectIdx - 1));
+      modalNext.addEventListener("click", () => openProject(currentProjectIdx + 1));
       modalClose.addEventListener("click", closeModal);
       modal.addEventListener("click", (e) => {
         if (e.target === modal) closeModal();
       });
       window.addEventListener("keydown", (e) => {
+        if (!modal.classList.contains("open")) return;
         if (e.key === "Escape") closeModal();
+        if (e.key === "ArrowLeft") openProject(currentProjectIdx - 1);
+        if (e.key === "ArrowRight") openProject(currentProjectIdx + 1);
+      });
+
+      // Click-to-copy contact feedback
+      const toast = document.getElementById("toast");
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+      }
+
+      document.querySelectorAll(".copy-pill").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const val = btn.dataset.copy;
+          try {
+            await navigator.clipboard.writeText(val);
+            showToast("Copied: " + val);
+          } catch {
+            showToast(val);
+          }
+        });
       });
     })();
   </script>
